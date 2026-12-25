@@ -60,8 +60,31 @@ export const serviceDetails = {
     seoTitle: 'Refonte de site web | Level Up',
     metaDescription: 'Modernisez votre site existant avec une structure plus claire, une expérience responsive et un périmètre défini après audit.',
     eyebrow: 'Refonte de site existant',
-    headline: 'Faites évoluer votre site sans perdre de vue vos objectifs.',
-    intro: 'Une refonte permet de clarifier la présentation de votre activité et de simplifier les parcours. Le périmètre se décide après examen du site existant.',
+    headline: 'Votre activité évolue : votre site peut évoluer avec elle.',
+    intro: 'La refonte permet de revoir la structure, la présentation et les parcours d’un site existant. Un examen de l’existant aide à définir ce qui doit changer, ce qui reste utile et le périmètre adapté.',
+    focus: {
+      eyebrow: 'Quand envisager une refonte ?',
+      heading: 'Des signes qui invitent à réévaluer votre site.',
+      intro: 'Un seul indice ne suffit pas toujours. L’état des pages, vos objectifs et les contraintes techniques sont à considérer ensemble.',
+      items: [
+        {
+          title: 'Votre offre a évolué',
+          description: 'Les pages ne reflètent peut-être plus vos services, votre positionnement ou les informations que vous souhaitez mettre en avant.',
+        },
+        {
+          title: 'Les informations sont difficiles à trouver',
+          description: 'Une navigation ou une hiérarchie peu claire peut compliquer l’accès aux pages et aux coordonnées utiles.',
+        },
+        {
+          title: 'L’expérience mobile est inconfortable',
+          description: 'Des contenus serrés, des éléments difficiles à utiliser ou une mise en page mal adaptée méritent un examen.',
+        },
+        {
+          title: 'Des pages ne sont plus à jour',
+          description: 'Des informations anciennes, des liens sans issue ou des parcours peu cohérents peuvent justifier une remise à plat.',
+        },
+      ],
+    },
     benefitsHeading: 'Une évolution réfléchie, pas un changement pour changer.',
     benefitsIntro: 'Nous partons de l’existant pour repérer les points à préserver et ceux qui peuvent être améliorés.',
     benefits: [
@@ -86,14 +109,57 @@ export const serviceDetails = {
       { title: 'Refonte', description: 'Nous retravaillons la structure et l’interface dans les limites convenues.' },
       { title: 'Contrôles', description: 'Nous vérifions les pages et les liens inclus, puis préparons la livraison.' },
     ],
+    inclusionsHeading: 'Une refonte cadrée autour des éléments essentiels.',
+    inclusionsIntro: 'Les éléments ci-dessous constituent la base de l’offre. Le devis précise les pages et les interventions retenues après examen du site.',
+    faqHeading: 'Vos questions sur la refonte de site.',
+    faqIntro: 'Les réponses dépendent de l’état du site et du périmètre convenu.',
+    faq: [
+      {
+        question: 'Comment savoir si une refonte est préférable à quelques ajustements ?',
+        answer: 'Cela dépend de la structure actuelle, des problèmes rencontrés et de vos objectifs. L’examen du site permet de décrire le périmètre avant de confirmer un devis.',
+      },
+      {
+        question: 'Le référencement actuel sera-t-il conservé ?',
+        answer: 'Le maintien du référencement n’est pas garanti. Un audit préalable est nécessaire pour évaluer les éléments concernés et définir les précautions adaptées au projet.',
+      },
+      {
+        question: 'Les contenus de mon site seront-ils réécrits ou transférés ?',
+        answer: 'Les contenus existants et les accès utiles sont à fournir par le client. La réécriture complète et les migrations complexes ne sont pas incluses dans l’offre de base.',
+      },
+      {
+        question: 'Puis-je ajouter des pages ou des fonctionnalités ?',
+        answer: 'Les pages supplémentaires et les fonctionnalités hors périmètre ne sont pas comprises dans le tarif de départ. Elles peuvent être évaluées séparément dans un devis.',
+      },
+    ],
+    ctaTitle: 'Faisons le point sur votre site actuel.',
+    ctaText: 'Décrivez ce qui ne répond plus à vos besoins et les éléments que vous souhaitez préserver pour cadrer une demande de refonte.',
   },
   maintenance: {
     pricingSlug: 'maintenance',
     seoTitle: 'Maintenance de site web | Level Up',
     metaDescription: 'Découvrez une formule de maintenance mensuelle pour les mises à jour essentielles et les petites modifications prévues au forfait.',
     eyebrow: 'Maintenance de site',
-    headline: 'Un suivi technique simple, avec un périmètre explicite.',
-    intro: 'La maintenance couvre des mises à jour essentielles et un volume défini de petites modifications. Le contenu de remplacement est fourni par vos soins.',
+    headline: 'Un site entretenu régulièrement, dans un cadre défini.',
+    intro: 'La formule mensuelle prévoit des mises à jour techniques essentielles et un volume limité de petites modifications. Les interventions sont adaptées à la configuration du site.',
+    focus: {
+      eyebrow: 'Pourquoi entretenir son site ?',
+      heading: 'Un environnement technique qui évolue.',
+      intro: 'Les logiciels et services dont dépend un site changent au fil du temps. Un entretien planifié aide à traiter certains besoins courants, sans remplacer un dispositif de sécurité ou de surveillance permanente.',
+      items: [
+        {
+          title: 'Compatibilité',
+          description: 'Des composants maintenus à jour réduisent le risque d’incompatibilités avec les évolutions de leur environnement.',
+        },
+        {
+          title: 'Risques techniques',
+          description: 'Appliquer les mises à jour disponibles peut corriger certains problèmes connus, sans garantir une protection complète.',
+        },
+        {
+          title: 'Corrections selon le périmètre',
+          description: 'Une anomalie signalée peut être examinée. Sa correction dépend de sa nature, du temps inclus et des limites techniques de la formule.',
+        },
+      ],
+    },
     benefitsHeading: 'Un accompagnement régulier, sans promesse illimitée.',
     benefitsIntro: 'La formule mensuelle permet de planifier les interventions courantes dans un cadre défini à l’avance.',
     benefits: [
@@ -118,14 +184,57 @@ export const serviceDetails = {
       { title: 'Intervention', description: 'Nous réalisons les mises à jour et modifications prévues, dans la limite mensuelle incluse.' },
       { title: 'Vérification', description: 'Nous contrôlons la disponibilité du site après l’intervention effectuée.' },
     ],
+    inclusionsHeading: 'Un entretien mensuel aux limites clairement définies.',
+    inclusionsIntro: 'Le contenu de remplacement est fourni par le client. Les demandes et le temps compris sont limités à ce qui est indiqué dans l’offre.',
+    faqHeading: 'Vos questions sur la maintenance.',
+    faqIntro: 'La formule couvre des interventions courantes, pas une surveillance permanente ni des évolutions sans limite.',
+    faq: [
+      {
+        question: 'Le site est-il surveillé en continu ?',
+        answer: 'Non. La disponibilité est vérifiée après une intervention réalisée dans le cadre de la formule ; une surveillance permanente n’est pas incluse.',
+      },
+      {
+        question: 'Les minutes ou demandes non utilisées sont-elles reportées ?',
+        answer: 'Non. Le temps et les demandes non consommés ne sont pas reportés au mois suivant.',
+      },
+      {
+        question: 'Les mises à jour sont-elles toujours possibles ?',
+        answer: 'Elles sont effectuées selon la configuration et les possibilités techniques du site. Les interventions incompatibles ou plus importantes nécessitent une évaluation distincte.',
+      },
+      {
+        question: 'Une nouvelle page ou une nouvelle fonctionnalité est-elle comprise ?',
+        answer: 'Non. La création de pages, le développement de fonctionnalités et la refonte ne sont pas inclus dans la formule mensuelle.',
+      },
+    ],
+    ctaTitle: 'Définissons un cadre de maintenance adapté à votre site.',
+    ctaText: 'Indiquez la plateforme utilisée et les besoins d’entretien identifiés pour vérifier le périmètre de la formule.',
   },
   'optimisation-seo': {
     pricingSlug: 'seo',
     seoTitle: 'Optimisation SEO de base | Level Up',
     metaDescription: 'Améliorez les bases SEO de vos pages avec un audit ponctuel, des métadonnées et une structure mieux définies.',
     eyebrow: 'Optimisation SEO',
-    headline: 'Des bases de référencement plus claires pour vos pages.',
-    intro: 'Une intervention ponctuelle pour examiner les pages principales et mettre en place des améliorations techniques et éditoriales ciblées.',
+    headline: 'Travaillez les bases du référencement naturel de votre site.',
+    intro: 'Le référencement naturel aide les moteurs de recherche à comprendre les pages d’un site. Cette intervention ponctuelle examine les principales pages et applique les optimisations convenues dans le périmètre.',
+    focus: {
+      eyebrow: 'Les principaux leviers SEO',
+      heading: 'Une visibilité organique repose sur plusieurs bases.',
+      intro: 'La prestation porte sur des éléments précis de vos pages. Les résultats dépendent aussi de facteurs extérieurs et ne peuvent pas être garantis.',
+      items: [
+        {
+          title: 'Structure technique',
+          description: 'L’accessibilité des pages et les erreurs techniques sont examinées afin d’identifier les priorités du périmètre.',
+        },
+        {
+          title: 'Balises et hiérarchie',
+          description: 'Les titres, descriptions et niveaux de titres aident à présenter le sujet principal de chaque page.',
+        },
+        {
+          title: 'Contenus utiles',
+          description: 'Des contenus clairs et pertinents répondent mieux aux questions des visiteurs ; leur rédaction complète n’est pas incluse.',
+        },
+      ],
+    },
     benefitsHeading: 'Des actions concrètes, sans promesse de classement.',
     benefitsIntro: 'Le référencement dépend de nombreux facteurs. Cette prestation identifie et traite des éléments précis, sans garantir de position ni de trafic.',
     benefits: [
@@ -150,5 +259,29 @@ export const serviceDetails = {
       { title: 'Optimisations', description: 'Nous réalisons les ajustements retenus sur les pages concernées.' },
       { title: 'Compte rendu', description: 'Nous résumons les actions effectuées et les sujets qui restent hors périmètre.' },
     ],
+    inclusionsHeading: 'Une intervention SEO ponctuelle et ciblée.',
+    inclusionsIntro: 'L’audit, les optimisations convenues et le compte rendu couvrent les principaux éléments définis pour cette prestation.',
+    faqHeading: 'Vos questions sur le référencement naturel.',
+    faqIntro: 'Le SEO s’inscrit dans un environnement évolutif ; cette offre porte sur un périmètre ponctuel et défini.',
+    faq: [
+      {
+        question: 'Qu’est-ce que le référencement naturel ?',
+        answer: 'Il regroupe les actions qui aident les moteurs de recherche à explorer, comprendre et présenter des pages dans leurs résultats non payants.',
+      },
+      {
+        question: 'Cette prestation garantit-elle une meilleure position sur Google ?',
+        answer: 'Non. Aucun classement ni volume de trafic n’est garanti. Les résultats dépendent notamment de la concurrence, des contenus et des évolutions des moteurs de recherche.',
+      },
+      {
+        question: 'Les erreurs relevées sont-elles toutes corrigées ?',
+        answer: 'La prestation comprend les optimisations convenues et un relevé des priorités. Les travaux d’ampleur ou sur des services tiers nécessitent un devis distinct.',
+      },
+      {
+        question: 'Le suivi SEO est-il mensuel ?',
+        answer: 'Non. Il s’agit d’une prestation ponctuelle ; les contrôles mensuels et le suivi continu ne sont pas inclus.',
+      },
+    ],
+    ctaTitle: 'Échangeons sur les pages que vous souhaitez optimiser.',
+    ctaText: 'Présentez votre site et vos objectifs de visibilité afin de définir les pages et contrôles à examiner.',
   },
 } as const;

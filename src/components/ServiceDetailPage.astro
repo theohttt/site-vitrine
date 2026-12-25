@@ -18,6 +18,7 @@ if (!service) {
 }
 
 const contactHref = `/contact/?service=${service.slug}`;
+const focus = 'focus' in detail ? detail.focus : undefined;
 const inclusions = 'inclusionsHeading' in detail
   ? { heading: detail.inclusionsHeading, intro: detail.inclusionsIntro }
   : undefined;
@@ -55,6 +56,27 @@ const ctaText = 'ctaText' in detail
       </aside>
     </div>
   </section>
+
+  {focus && (
+    <section class="section section-soft focus-section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">{focus.eyebrow}</p>
+          <h2>{focus.heading}</h2>
+          <p>{focus.intro}</p>
+        </div>
+        <div class="benefits-grid">
+          {focus.items.map((item, index) => (
+            <article class="benefit-card">
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="section benefits-section">
     <div class="container">
