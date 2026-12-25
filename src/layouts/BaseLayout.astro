@@ -34,7 +34,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString(
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:image" content={new URL('/og-image.svg', Astro.site).toString()} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
