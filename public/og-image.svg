@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#101827"/>
+  <circle cx="1010" cy="120" r="230" fill="none" stroke="#477BFF" stroke-width="2" opacity=".35"/>
+  <circle cx="1010" cy="120" r="150" fill="none" stroke="#477BFF" stroke-width="2" opacity=".25"/>
+  <rect x="95" y="92" width="88" height="88" rx="18" fill="#FFFFFF"/>
+  <text x="139" y="149" text-anchor="middle" fill="#101827" font-family="Arial,sans-serif" font-size="32" font-weight="800">LU</text>
+  <text x="210" y="150" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="32" font-weight="800" letter-spacing="7">LEVEL UP</text>
+  <text x="95" y="330" fill="#FFFFFF" font-family="Arial,sans-serif" font-size="78" font-weight="800">Votre présence en ligne,</text>
+  <text x="95" y="418" fill="#86A6FF" font-family="Arial,sans-serif" font-size="78" font-weight="800">au niveau supérieur.</text>
+  <rect x="95" y="480" width="240" height="6" rx="3" fill="#477BFF"/>
+</svg>

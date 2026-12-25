@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaSection from '../components/CtaSection.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+---
+
+<BaseLayout
+  title="Réalisations fictives | Level Up"
+  description="Découvrez trois démonstrations fictives de sites conçus pour un artisan, un restaurant et une entreprise de services."
+  active="realisations"
+>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">Réalisations</p>
+      <h1>Trois univers. Trois démonstrations.</h1>
+      <p>Cette sélection est composée uniquement de projets fictifs destinés à illustrer nos possibilités de conception. Aucun projet présenté ici n’est une référence client réelle.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container portfolio-grid">
+      <ProjectCard title="Atelier Nord" category="Démonstration — Artisan" type="artisan" description="Page vitrine pour présenter des services artisanaux, des réalisations et les informations de contact." />
+      <ProjectCard title="Table & Saveurs" category="Démonstration — Restaurant" type="restaurant" description="Univers chaleureux mettant en avant l’ambiance, la carte et les informations pratiques." />
+      <ProjectCard title="Pulse Services" category="Démonstration — Entreprise de services" type="services" description="Structure claire pour expliquer une offre, rassurer les visiteurs et faciliter les demandes." />
+    </div>
+  </section>
+
+  <CtaSection
+    title="Vous souhaitez une identité adaptée à votre activité ?"
+    text="Commençons par comprendre votre activité, vos objectifs et les informations essentielles à mettre en avant."
+  />
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 92px 0 76px; background: var(--navy); color: var(--white); }
+  .page-hero h1 { max-width: 850px; margin: 0 0 22px; font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1; letter-spacing: -.06em; }
+  .page-hero p:last-child { max-width: 720px; margin: 0; color: #bbc5d5; }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px 24px; }
+  .portfolio-grid :global(.project-card:first-child) { grid-column: 1 / -1; }
+  .portfolio-grid :global(.project-card:first-child .project-visual) { height: 480px; }
+  @media (max-width: 680px) {
+    .page-hero { padding: 64px 0 54px; }
+    .page-hero h1 { font-size: clamp(2.5rem, 11vw, 3rem); }
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-grid :global(.project-card:first-child) { grid-column: auto; }
+    .portfolio-grid :global(.project-card:first-child .project-visual) { height: 280px; }
+  }
+</style>

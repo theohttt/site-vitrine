@@ -1,0 +1,177 @@
+---
+interface Props {
+  active?: 'accueil' | 'services' | 'realisations' | 'apropos' | 'contact';
+}
+const { active } = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Level Up - Accueil">
+      <span class="brand-mark" aria-hidden="true">LU</span>
+      <span>LEVEL UP</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation">
+      <span class="sr-only">Ouvrir le menu</span>
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav id="main-navigation" class="main-navigation" aria-label="Navigation principale">
+      <a href="/" aria-current={active === 'accueil' ? 'page' : undefined}>Accueil</a>
+      <a href="/services/" aria-current={active === 'services' ? 'page' : undefined}>Services</a>
+      <a href="/realisations/" aria-current={active === 'realisations' ? 'page' : undefined}>Réalisations</a>
+      <a href="/a-propos/" aria-current={active === 'apropos' ? 'page' : undefined}>À propos</a>
+      <a class="nav-cta" href="/contact/">Parlons de votre projet</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const navigation = document.querySelector<HTMLElement>('.main-navigation');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+    const label = toggle.querySelector<HTMLElement>('.sr-only');
+    if (label) label.textContent = isOpen ? 'Ouvrir le menu' : 'Fermer le menu';
+    navigation?.classList.toggle('is-open', !isOpen);
+    document.body.classList.toggle('menu-open', !isOpen);
+  });
+
+  navigation?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      toggle?.setAttribute('aria-expanded', 'false');
+      const label = toggle?.querySelector<HTMLElement>('.sr-only');
+      if (label) label.textContent = 'Ouvrir le menu';
+      navigation.classList.remove('is-open');
+      document.body.classList.remove('menu-open');
+    });
+  });
+</script>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(221, 227, 236, 0.85);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+  }
+  .header-inner {
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--navy);
+    font-size: 0.91rem;
+    font-weight: 900;
+    letter-spacing: 0.09em;
+    text-decoration: none;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 0.72rem;
+    letter-spacing: -0.04em;
+  }
+  .main-navigation {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  .main-navigation a {
+    color: #445064;
+    font-size: 0.92rem;
+    font-weight: 750;
+    text-decoration: none;
+  }
+  .main-navigation a:hover,
+  .main-navigation a[aria-current="page"] { color: var(--blue); }
+  .main-navigation .nav-cta {
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 16px;
+    border-radius: 9px;
+    background: var(--navy);
+    color: var(--white);
+  }
+  .main-navigation .nav-cta:hover { background: var(--navy-soft); color: var(--white); }
+  .menu-toggle { display: none; }
+
+  @media (max-width: 900px) {
+    .header-inner { height: 72px; }
+    .menu-toggle {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      align-content: center;
+      gap: 5px;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: var(--white);
+      cursor: pointer;
+    }
+    .menu-toggle > span:not(.sr-only) {
+      width: 18px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--navy);
+    }
+    .main-navigation {
+      position: fixed;
+      inset: 72px 0 auto;
+      max-height: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+      opacity: 0;
+      visibility: hidden;
+      transition: max-height 220ms ease, opacity 180ms ease;
+    }
+    .main-navigation.is-open {
+      max-height: calc(100vh - 72px);
+      opacity: 1;
+      visibility: visible;
+      padding: 12px 20px 24px;
+    }
+    .main-navigation a {
+      padding: 14px 10px;
+      border-bottom: 1px solid #edf0f5;
+    }
+    .main-navigation .nav-cta {
+      justify-content: center;
+      margin-top: 12px;
+      border: 0;
+    }
+  }
+</style>

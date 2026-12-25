@@ -1,0 +1,74 @@
+---
+interface Props {
+  number: string;
+  title: string;
+  description: string;
+  href?: string;
+  price?: string;
+  compact?: boolean;
+}
+
+const {
+  number,
+  title,
+  description,
+  href = '/services/',
+  price,
+  compact = false,
+} = Astro.props;
+---
+
+<article class:list={['service-card', { compact }]}>
+  <div class="service-top">
+    <span>{number}</span>
+    {price && <strong>{price}</strong>}
+  </div>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <a href={href}>Découvrir <span aria-hidden="true">→</span></a>
+</article>
+
+<style>
+  .service-card {
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--white);
+  }
+  .service-card.compact { min-height: 290px; }
+  .service-card:hover { border-color: #bac7dd; box-shadow: var(--shadow); }
+  .service-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .service-top > span {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #edf2ff;
+    color: var(--blue);
+    font-size: 0.75rem;
+    font-weight: 900;
+  }
+  .service-top strong { color: var(--navy); font-size: 0.86rem; }
+  h3 {
+    margin: 34px 0 12px;
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+  p { flex: 1; margin: 0 0 24px; color: var(--muted); }
+  a {
+    align-self: flex-start;
+    color: var(--navy);
+    font-size: 0.88rem;
+    font-weight: 850;
+    text-decoration: none;
+  }
+  a:hover { color: var(--blue); }
+</style>

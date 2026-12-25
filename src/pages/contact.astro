@@ -1,0 +1,257 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const formspreeFormId = import.meta.env.PUBLIC_FORMSPREE_FORM_ID?.trim();
+const formspreeFormIdIsValid = Boolean(formspreeFormId && /^[a-zA-Z0-9]+$/.test(formspreeFormId));
+const formspreeEndpoint = formspreeFormIdIsValid
+  ? `https://formspree.io/f/${formspreeFormId}`
+  : undefined;
+---
+
+<BaseLayout
+  title="Demander un devis | Level Up"
+  description="Présentez votre projet à Level Up et demandez une estimation pour la création, la refonte ou l'entretien de votre site web."
+  active="contact"
+>
+  <section class="contact-hero">
+    <div class="container contact-grid">
+      <div class="contact-copy">
+        <p class="eyebrow">Demander un devis</p>
+        <h1>Parlez-nous de votre projet.</h1>
+        <p>Expliquez simplement votre activité, vos besoins et votre calendrier souhaité. Plus les informations sont précises, plus l’estimation pourra être pertinente.</p>
+        <div class="reassurance">
+          <span>01</span>
+          <p><strong>Premier échange cadré</strong><br />Objectifs, besoin principal et périmètre.</p>
+        </div>
+        <div class="reassurance">
+          <span>02</span>
+          <p><strong>Estimation personnalisée</strong><br />Tarif confirmé avant toute prestation.</p>
+        </div>
+      </div>
+
+      <div class="form-shell">
+        <form id="project-form" action={formspreeEndpoint} method="POST" data-endpoint={formspreeEndpoint} novalidate>
+          <div class="status" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="prenom">Prénom <span aria-hidden="true">*</span></label>
+              <input id="prenom" name="prenom" autocomplete="given-name" aria-describedby="prenom-error" required minlength="2" maxlength="80" />
+              <small id="prenom-error"></small>
+            </div>
+            <div class="field">
+              <label for="nom">Nom <span aria-hidden="true">*</span></label>
+              <input id="nom" name="nom" autocomplete="family-name" aria-describedby="nom-error" required minlength="2" maxlength="80" />
+              <small id="nom-error"></small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Adresse e-mail <span aria-hidden="true">*</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-error" required maxlength="180" />
+            <small id="email-error"></small>
+          </div>
+          <div class="field">
+            <label for="entreprise">Entreprise</label>
+            <input id="entreprise" name="entreprise" autocomplete="organization" aria-describedby="entreprise-error" maxlength="120" />
+            <small id="entreprise-error"></small>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="prestation">Prestation souhaitée <span aria-hidden="true">*</span></label>
+              <select id="prestation" name="prestation" aria-describedby="prestation-error" required>
+                <option value="">Sélectionner</option>
+                <option value="vitrine">Création de site vitrine</option>
+                <option value="refonte">Refonte de site existant</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="seo">Optimisation SEO</option>
+                <option value="autre">Besoin à définir</option>
+              </select>
+              <small id="prestation-error"></small>
+            </div>
+            <div class="field">
+              <label for="budget">Budget estimatif <span aria-hidden="true">*</span></label>
+              <select id="budget" name="budget" aria-describedby="budget-error" required>
+                <option value="">Sélectionner</option>
+                <option value="moins-500">Moins de 500 €</option>
+                <option value="500-1000">500 à 1 000 €</option>
+                <option value="1000-3000">1 000 à 3 000 €</option>
+                <option value="plus-3000">Plus de 3 000 €</option>
+                <option value="indefini">Je souhaite être conseillé</option>
+              </select>
+              <small id="budget-error"></small>
+            </div>
+          </div>
+          <div class="field">
+            <label for="description">Description du projet <span aria-hidden="true">*</span></label>
+            <textarea id="description" name="description" aria-describedby="description-error" required minlength="20" maxlength="3000" rows="6" placeholder="Activité, objectifs, contenu disponible, délais…"></textarea>
+            <small id="description-error"></small>
+          </div>
+          <div class="honeypot" aria-hidden="true">
+            <label for="website">Ne pas remplir</label>
+            <input id="website" name="_gotcha" tabindex="-1" autocomplete="off" />
+          </div>
+          <label class="consent">
+            <input id="consentement" name="consentement" type="checkbox" aria-describedby="consentement-error" required />
+            <span>J’accepte que les informations renseignées soient transmises à Formspree, prestataire de réception, afin que Level Up puisse répondre à ma demande. <span aria-hidden="true">*</span></span>
+          </label>
+          <small id="consentement-error" class="consent-error"></small>
+          <button class="button button-dark" type="submit" disabled={!formspreeEndpoint}>Envoyer ma demande</button>
+          {formspreeEndpoint
+            ? <p class="form-notice">Votre demande sera transmise à Level Up par Formspree pour permettre une réponse à votre projet.</p>
+            : <p class="form-notice" role="status">Le formulaire n’est pas encore connecté. La réception Formspree doit être configurée avant de pouvoir envoyer une demande.</p>}
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#project-form');
+  const status = form?.querySelector<HTMLElement>('.status');
+  const submitButton = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+  const formEndpoint = form?.dataset.endpoint;
+
+  const prestation = form?.querySelector<HTMLSelectElement>('#prestation');
+  const requestedService = new URLSearchParams(window.location.search).get('service');
+  if (prestation && requestedService) {
+    const matchingOption = Array.from(prestation.options).find((option) => option.value === requestedService);
+    if (matchingOption) prestation.value = requestedService;
+  }
+
+  const setError = (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement, message: string) => {
+    const fieldWrap = field.closest('.field');
+    const error = fieldWrap?.querySelector('small');
+    field.setAttribute('aria-invalid', message ? 'true' : 'false');
+    if (error) error.textContent = message;
+  };
+
+  const showStatus = (message: string, type: 'error' | 'success' | 'sending') => {
+    if (!status) return;
+    status.hidden = false;
+    status.textContent = message;
+    status.className = `status ${type}`;
+  };
+
+  const validateField = (field: HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement) => {
+    let message = '';
+    if (field.value.length > 0 && field.value.trim().length === 0) message = 'Ce champ ne peut pas contenir uniquement des espaces.';
+    else if (field.validity.valueMissing) message = 'Ce champ est requis.';
+    else if (field.validity.typeMismatch) message = 'Veuillez saisir une adresse e-mail valide.';
+    else if (field.validity.tooShort) {
+      const minLength =
+        field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement
+          ? field.minLength
+          : null;
+      message = minLength === null
+        ? 'La valeur saisie est trop courte.'
+        : `Veuillez saisir au moins ${minLength} caractères.`;
+    }
+    else if (field.validity.tooLong) message = 'Le texte saisi est trop long.';
+    setError(field, message);
+    return !message;
+  };
+
+  form?.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input:not([type="checkbox"]):not([name="_gotcha"]), select, textarea').forEach((field) => {
+    field.addEventListener('blur', () => validateField(field));
+  });
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!formEndpoint || !submitButton || submitButton.disabled) {
+      showStatus('Le formulaire n’est pas connecté au service de réception. Aucune demande n’a été envoyée.', 'error');
+      return;
+    }
+
+    const fields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input:not([type="checkbox"]):not([name="_gotcha"]), select, textarea'));
+    const fieldsValid = fields.map(validateField).every(Boolean);
+    const consent = form.querySelector<HTMLInputElement>('#consentement');
+    const consentError = form.querySelector<HTMLElement>('#consentement-error');
+    const consentValid = Boolean(consent?.checked);
+    if (consentError) consentError.textContent = consentValid ? '' : 'Veuillez accepter l’utilisation des informations pour répondre à votre demande.';
+    consent?.setAttribute('aria-invalid', consentValid ? 'false' : 'true');
+
+    if (!fieldsValid || !consentValid) {
+      const firstInvalid = form.querySelector<HTMLElement>('[aria-invalid="true"], #consentement:not(:checked)');
+      firstInvalid?.focus();
+      showStatus('Veuillez corriger les informations indiquées ci-dessous.', 'error');
+      return;
+    }
+
+    const honeypot = form.querySelector<HTMLInputElement>('#website');
+    if (honeypot?.value) {
+      showStatus('La demande n’a pas été transmise. Vérifiez le formulaire et réessayez.', 'error');
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.setAttribute('aria-busy', 'true');
+    showStatus('Envoi de votre demande…', 'sending');
+
+    try {
+      const response = await fetch(formEndpoint, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      });
+
+      if (!response.ok) {
+        showStatus(`Formspree n’a pas accepté la demande (HTTP ${response.status}). Vos informations sont conservées ; vérifiez-les puis réessayez.`, 'error');
+        return;
+      }
+
+      form.reset();
+      if (prestation && requestedService) {
+        const matchingOption = Array.from(prestation.options).find((option) => option.value === requestedService);
+        if (matchingOption) prestation.value = requestedService;
+      }
+      fields.forEach((field) => setError(field, ''));
+      consent?.setAttribute('aria-invalid', 'false');
+      if (consentError) consentError.textContent = '';
+      showStatus('Votre demande a bien été envoyée. Merci, Level Up pourra vous répondre prochainement.', 'success');
+    } catch {
+      showStatus('Impossible de joindre le service de réception. Vos informations sont conservées ; vérifiez votre connexion puis réessayez.', 'error');
+    } finally {
+      submitButton.disabled = false;
+      submitButton.removeAttribute('aria-busy');
+    }
+  });
+</script>
+
+<style>
+  .contact-hero { padding: 80px 0; background: var(--navy); }
+  .contact-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 64px; align-items: start; }
+  .contact-copy { padding-top: 32px; color: var(--white); }
+  .contact-copy h1 { max-width: 520px; margin: 0 0 22px; font-size: clamp(3rem, 5vw, 5rem); line-height: .98; letter-spacing: -.06em; }
+  .contact-copy > p:not(.eyebrow) { max-width: 520px; color: #bdc6d6; }
+  .reassurance { display: grid; grid-template-columns: 44px 1fr; gap: 14px; margin-top: 28px; }
+  .reassurance span { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.16); border-radius: 50%; color: #91aaff; font-size: .72rem; font-weight: 900; }
+  .reassurance p { margin: 2px 0 0; color: #9faabd; font-size: .88rem; }
+  .reassurance strong { color: var(--white); }
+  .form-shell { padding: 38px; border-radius: var(--radius-lg); background: var(--white); box-shadow: 0 30px 80px rgba(0,0,0,.18); }
+  .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .field { display: flex; flex-direction: column; margin-bottom: 16px; }
+  label { margin-bottom: 7px; color: var(--navy); font-size: .84rem; font-weight: 800; }
+  input, select, textarea { width: 100%; border: 1px solid #ccd5e2; border-radius: 9px; background: var(--white); color: var(--navy); }
+  input, select { height: 48px; padding: 0 12px; }
+  textarea { resize: vertical; min-height: 150px; padding: 12px; }
+  input:focus, select:focus, textarea:focus { border-color: var(--blue); outline: 3px solid rgba(71,123,255,.14); }
+  input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #b42318; }
+  .field small, .consent-error { min-height: 18px; color: #b42318; font-size: .78rem; }
+  .consent { display: grid; grid-template-columns: 20px 1fr; gap: 9px; align-items: start; margin: 4px 0 2px; color: #566175; font-size: .78rem; font-weight: 500; line-height: 1.45; }
+  .consent input { width: 18px; height: 18px; margin: 2px 0 0; }
+  #consentement[aria-invalid="true"] { outline: 2px solid #b42318; outline-offset: 2px; }
+  .honeypot { position: absolute; left: -10000px; }
+  .status { margin-bottom: 18px; padding: 12px 14px; border-radius: 8px; font-size: .84rem; font-weight: 750; }
+  .status.error { border: 1px solid #f2b8b5; background: #fff1f0; color: #8f1d15; }
+  .status.success { border: 1px solid #b7c9ff; background: #edf2ff; color: #1d3f8f; }
+  .status.sending { border: 1px solid #d5deef; background: #f4f6f9; color: #445064; }
+  .form-notice { margin: 12px 0 0; color: var(--muted); font-size: .76rem; }
+  button:disabled { cursor: not-allowed; opacity: .6; transform: none; }
+  @media (max-width: 900px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 680px) {
+    .contact-hero { padding: 56px 0; }
+    .form-shell { padding: 24px 18px; }
+    .form-grid { grid-template-columns: 1fr; }
+  }
+</style>

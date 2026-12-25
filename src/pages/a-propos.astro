@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaSection from '../components/CtaSection.astro';
+---
+
+<BaseLayout
+  title="À propos de Level Up | Notre mission"
+  description="Découvrez la mission, la vision et les valeurs de Level Up, studio de création de sites web pour les petites entreprises."
+  active="apropos"
+>
+  <section class="page-hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">À propos</p>
+        <h1>Créer des sites utiles, avant tout.</h1>
+      </div>
+      <p>Level Up accompagne les petites entreprises avec une approche directe, moderne et centrée sur les besoins réels de leur présence en ligne.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container story-grid">
+      <div class="section-heading">
+        <p class="eyebrow">Notre mission</p>
+        <h2>Rendre le web professionnel plus accessible.</h2>
+      </div>
+      <div>
+        <p>Une présence en ligne doit aider une entreprise à expliquer son activité, inspirer confiance et faciliter le passage à l’action.</p>
+        <p>Notre mission est de proposer une conception claire, sans complexité inutile : une structure lisible, une identité cohérente, des contenus compréhensibles et une expérience adaptée à tous les écrans.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Nos valeurs</p>
+        <h2>Quatre principes pour collaborer sereinement.</h2>
+      </div>
+      <div class="grid-4 values">
+        <article><span>01</span><h3>Qualité</h3><p>Privilégier une réalisation précise, testée et cohérente.</p></article>
+        <article><span>02</span><h3>Transparence</h3><p>Expliquer le périmètre, les choix et les limites dès le devis.</p></article>
+        <article><span>03</span><h3>Proximité</h3><p>Échanger simplement et prendre le temps de comprendre l’activité.</p></article>
+        <article><span>04</span><h3>Simplicité</h3><p>Éviter les solutions complexes lorsque des bases efficaces suffisent.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container method-grid">
+      <div>
+        <p class="eyebrow">La collaboration</p>
+        <h2>Vous gardez une vision claire à chaque étape.</h2>
+      </div>
+      <div>
+        <p><strong>Échanger.</strong> Nous réunissons les informations utiles sur votre activité, vos visiteurs et vos objectifs.</p>
+        <p><strong>Construire.</strong> Les contenus, la structure et les choix graphiques sont définis avant le développement.</p>
+        <p><strong>Valider.</strong> Chaque livrable est présenté avec ses limites et les ajustements nécessaires sont identifiés.</p>
+        <p><strong>Préparer.</strong> La livraison tient compte du périmètre convenu et des prochaines actions à mener.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    title="Une collaboration simple dès le premier échange"
+    text="Présentez-nous votre activité et votre projet pour définir ensemble une proposition adaptée."
+  />
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 92px 0 76px; background: var(--navy); color: var(--white); }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 80px; align-items: end; }
+  .page-hero h1 { max-width: 820px; margin: 0; font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1; letter-spacing: -.06em; }
+  .hero-grid > p { margin: 0 0 8px; color: #bbc5d5; }
+  .story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+  .story-grid .section-heading { margin: 0; }
+  .story-grid div:last-child p { color: var(--muted); }
+  .values article { min-height: 230px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); }
+  .values span { color: var(--blue); font-size: .75rem; font-weight: 900; }
+  .values h3 { margin: 40px 0 10px; }
+  .values p { margin: 0; color: var(--muted); }
+  .method-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 80px; }
+  .method-grid h2 { margin: 0; font-size: clamp(2.2rem, 4vw, 3.7rem); line-height: 1.05; letter-spacing: -.04em; }
+  .method-grid div:last-child p { margin: 0 0 18px; color: var(--muted); }
+  .method-grid strong { color: var(--navy); }
+  @media (max-width: 900px) {
+    .hero-grid, .story-grid, .method-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 680px) {
+    .page-hero { padding: 64px 0 54px; }
+  }
+</style>

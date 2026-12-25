@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Mentions légales | Level Up"
+  description="Mentions légales, informations de l’éditeur, confidentialité et règles d’utilisation du site Level Up."
+>
+  <section class="legal-hero">
+    <div class="container">
+      <p class="eyebrow">Informations légales</p>
+      <h1>Mentions légales</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container legal-layout">
+      <nav class="legal-nav" aria-label="Sommaire des mentions légales">
+        <a href="#editeur">Éditeur</a>
+        <a href="#hebergeur">Hébergeur</a>
+        <a href="#publication">Publication</a>
+        <a href="#confidentialite">Confidentialité</a>
+        <a href="#cookies">Cookies</a>
+      </nav>
+
+      <div class="legal-content">
+        <section id="editeur">
+          <h2>1. Identité de l’éditeur</h2>
+          <dl>
+            <dt>Nom commercial</dt><dd>Level Up</dd>
+            <dt>Responsable / identité de l’entreprise</dt><dd><strong>À compléter avant publication</strong></dd>
+            <dt>Statut juridique</dt><dd>À compléter : forme juridique</dd>
+            <dt>Numéro d’immatriculation</dt><dd>À compléter : SIREN / RCS / autre identifiant applicable</dd>
+            <dt>Adresse</dt><dd>À compléter avant publication</dd>
+            <dt>Coordonnées</dt><dd>À compléter : adresse e-mail et téléphone</dd>
+          </dl>
+        </section>
+
+        <section id="hebergeur">
+          <h2>2. Hébergement</h2>
+          <p>Le nom de l’hébergeur, sa raison sociale, son adresse et ses coordonnées doivent être renseignés avant la mise en ligne.</p>
+          <p><strong>Informations hébergeur : À compléter.</strong></p>
+        </section>
+
+        <section id="publication">
+          <h2>3. Directeur de publication</h2>
+          <p>À compléter avant publication : nom et qualité du directeur ou de la directrice de publication.</p>
+        </section>
+
+        <section id="confidentialite">
+          <h2>4. Politique de confidentialité</h2>
+          <p>À compléter avant toute collecte effective de données personnelles. Cette page doit décrire les données collectées, leur finalité, leur base légale, leurs destinataires, leur durée de conservation, les droits des personnes concernées et les modalités d’exercice de ces droits.</p>
+          <p>Le formulaire reste désactivé tant que l’identifiant Formspree n’est pas configuré. Une fois connecté, les informations soumises seront transmises à Formspree pour recevoir et acheminer la demande à Level Up. Avant activation et publication, compléter cette politique avec les informations vérifiées sur le traitement, les destinataires, la conservation et l’exercice des droits.</p>
+        </section>
+
+        <section id="cookies">
+          <h2>5. Gestion des cookies</h2>
+          <p>Aucun cookie non essentiel n’est volontairement installé par le site dans sa configuration actuelle. Cette rubrique doit être mise à jour si des outils d’analyse, intégrations tierces ou services de suivi sont ajoutés.</p>
+        </section>
+
+        <section>
+          <h2>6. Propriété intellectuelle</h2>
+          <p>Les éléments visuels et textuels du site sont protégés par les dispositions applicables aux droits de propriété intellectuelle. Toute reproduction non autorisée peut faire l’objet de mesures appropriées.</p>
+        </section>
+
+        <section>
+          <h2>7. Responsabilité</h2>
+          <p>Les tarifs présentés sur le site sont indicatifs et peuvent être adaptés au périmètre confirmé dans un devis. Une prestation ne prend effet qu’après validation écrite de ce périmètre.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal-hero { padding: 92px 0 76px; background: var(--navy); color: var(--white); }
+  .legal-hero h1 { margin: 0; font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1; letter-spacing: -.06em; }
+  .legal-layout { display: grid; grid-template-columns: 220px 1fr; gap: 70px; align-items: start; }
+  .legal-nav { position: sticky; top: 110px; display: flex; flex-direction: column; gap: 8px; }
+  .legal-nav a { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--muted); text-decoration: none; }
+  .legal-nav a:hover { color: var(--blue); }
+  .legal-content { max-width: 780px; }
+  .legal-content section { padding: 0 0 42px; border-bottom: 1px solid var(--line); margin-bottom: 42px; }
+  .legal-content h2 { margin: 0 0 18px; font-size: 1.55rem; }
+  .legal-content p, .legal-content dd { color: var(--muted); }
+  dl { display: grid; grid-template-columns: 220px 1fr; gap: 12px 20px; }
+  dt { color: var(--navy); font-weight: 800; }
+  dd { margin: 0; }
+  @media (max-width: 680px) {
+    .legal-hero { padding: 64px 0 54px; }
+    .legal-layout { grid-template-columns: 1fr; gap: 28px; }
+    .legal-nav { position: static; }
+    dl { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>

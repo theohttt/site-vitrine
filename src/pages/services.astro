@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaSection from '../components/CtaSection.astro';
+import { pricing } from '../config/pricing';
+
+const details = [
+  {
+    slug: 'vitrine',
+    objectives: ['Présenter clairement l’activité', 'Faciliter la prise de contact', 'Installer une image professionnelle'],
+  },
+  {
+    slug: 'refonte',
+    objectives: ['Renforcer la lisibilité', 'Moderniser l’expérience', 'Simplifier les parcours utiles'],
+  },
+  {
+    slug: 'maintenance',
+    objectives: ['Préserver la disponibilité', 'Assurer les mises à jour essentielles', 'Gagner en sérénité'],
+  },
+  {
+    slug: 'seo',
+    objectives: ['Clarifier les pages principales', 'Améliorer la structure technique', 'Prioriser les contenus utiles'],
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Services web | Level Up"
+  description="Découvrez les prestations Level Up : création de site vitrine, refonte, maintenance et optimisation SEO, avec des tarifs de lancement indicatifs."
+  active="services"
+>
+  <section class="page-hero">
+    <div class="container page-hero-grid">
+      <div>
+        <p class="eyebrow">Nos services</p>
+        <h1>Des prestations utiles, claires et adaptées à votre activité.</h1>
+      </div>
+      <p>Chaque projet est cadré avant démarrage. Les tarifs ci-dessous servent de base de lancement et sont confirmés dans un devis personnalisé.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container pricing-grid">
+      {pricing.map((service, index) => (
+        <article class="pricing-card" id={service.slug}>
+          <div class="pricing-head">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <p>{service.offerType}</p>
+          </div>
+          <h2>{service.title}</h2>
+          <p class="price-unit">{service.unit}</p>
+          <strong class="price">{service.price}</strong>
+          <p class="summary">{service.summary}</p>
+          <h3>Objectifs</h3>
+          <ul>
+            {details[index].objectives.map((objective) => <li>{objective}</li>)}
+          </ul>
+          <h3>Inclus</h3>
+          <ul>
+            {service.included.map((item) => <li>{item}</li>)}
+          </ul>
+          <h3>Limites de l'offre</h3>
+          <ul class="limits">
+            {service.limits.map((limit) => <li>{limit}</li>)}
+          </ul>
+          <a class="button button-dark" href={`/contact/?service=${service.slug}`}>Demander un devis</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container note-grid">
+      <div>
+        <p class="eyebrow">À noter</p>
+        <h2>Une offre transparente, même pour les projets simples.</h2>
+      </div>
+      <div>
+        <p>Les tarifs présentés sont des <strong>tarifs de lancement indicatifs</strong>. Ils sont confirmés dans un devis avant chaque prestation, selon le périmètre, les contenus et les fonctionnalités nécessaires.</p>
+        <p>L’hébergement, le nom de domaine et les éventuels services tiers ne sont pas inclus, sauf mention contraire dans le devis. Les prestations illimitées ne sont pas proposées.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+</BaseLayout>
+
+<style>
+  .page-hero { padding: 92px 0 76px; background: var(--navy); color: var(--white); }
+  .page-hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 80px; align-items: end; }
+  .page-hero h1 { max-width: 780px; margin: 0; font-size: clamp(2.8rem, 5vw, 5rem); line-height: 1; letter-spacing: -.055em; }
+  .page-hero-grid > p { margin: 0 0 8px; color: #bcc5d4; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  .pricing-card { display: flex; flex-direction: column; padding: 36px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); }
+  .pricing-card:hover { box-shadow: var(--shadow); border-color: #c7d1e1; }
+  .pricing-head { display: flex; justify-content: space-between; align-items: center; }
+  .pricing-head span { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #edf2ff; color: var(--blue); font-size: .75rem; font-weight: 900; }
+  .pricing-head p { margin: 0; color: var(--muted); font-size: .82rem; }
+  .pricing-card h2 { margin: 28px 0 8px; font-size: 1.55rem; }
+  .price-unit { margin: 0 0 2px; color: var(--muted); font-size: .78rem; font-weight: 800; }
+  .price { margin-bottom: 14px; color: var(--navy); font-size: 2.25rem; letter-spacing: -.04em; }
+  .summary { min-height: 52px; margin: 0 0 24px; color: var(--muted); }
+  .pricing-card h3 { margin: 18px 0 8px; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+  .pricing-card ul { margin: 0 0 12px; padding: 0; list-style: none; }
+  .pricing-card li { position: relative; margin: 7px 0; padding-left: 18px; color: #566175; font-size: .92rem; }
+  .pricing-card li::before { content: "✓"; position: absolute; left: 0; color: var(--blue); font-weight: 900; }
+  .pricing-card .limits li::before { content: "—"; color: var(--muted); }
+  .pricing-card .button { margin-top: 18px; }
+  .note-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .note-grid h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.05; letter-spacing: -.04em; }
+  .note-grid p { color: var(--muted); }
+  @media (max-width: 900px) {
+    .page-hero-grid, .note-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+  @media (max-width: 680px) {
+    .page-hero { padding: 64px 0 54px; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .pricing-card { padding: 26px; }
+  }
+</style>

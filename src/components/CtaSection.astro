@@ -1,0 +1,43 @@
+---
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Votre prochain projet commence par un échange.',
+  text = 'Présentez-nous vos besoins et obtenez une estimation adaptée à votre activité.',
+} = Astro.props;
+---
+
+<section class="cta-section section-dark">
+  <div class="container cta-inner">
+    <div>
+      <p class="eyebrow">Démarrer un projet</p>
+      <h2>{title}</h2>
+      <p>{text}</p>
+    </div>
+    <a class="button button-light" href="/contact/">Demander un devis</a>
+  </div>
+</section>
+
+<style>
+  .cta-section { padding: 78px 0; }
+  .cta-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: center;
+  }
+  .cta-inner h2 {
+    max-width: 750px;
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+  }
+  .cta-inner p:not(.eyebrow) { margin: 0; color: #b8c1d0; }
+  .cta-inner .button { white-space: nowrap; }
+  @media (max-width: 680px) {
+    .cta-inner { grid-template-columns: 1fr; }
+  }
+</style>

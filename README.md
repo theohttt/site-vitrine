@@ -1,43 +1,33 @@
-# Astro Starter Kit: Minimal
+# Level Up
+
+Site vitrine Astro pour le studio de création web Level Up.
+
+## Structure
+
+- `src/pages/` : accueil, services, réalisations, à propos, contact et mentions légales
+- `src/components/` : en-tête, pied de page, cartes, appel à l’action
+- `src/layouts/` : layout principal commun
+- `src/styles/` : système de styles global
+- `src/config/pricing.ts` : tarifs indicatifs centralisés
+- `public/` : favicon, image sociale et robots.txt
+
+## Commandes
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
+npm run build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Formulaire de contact (Formspree)
 
-## 🚀 Project Structure
+Le formulaire utilise Formspree depuis le navigateur, sans clé API secrète ni serveur Astro. L’identifiant du formulaire est un identifiant public d’endpoint.
 
-Inside of your Astro project, you'll see the following folders and files:
+1. Crée un formulaire dans Formspree et confirme l’adresse de réception.
+2. Copie uniquement l’identifiant présent après `/f/` dans l’endpoint Formspree.
+3. Copie `.env.example` vers `.env` et renseigne `PUBLIC_FORMSPREE_FORM_ID` avec cet identifiant.
+4. Configure la même variable dans les variables d’environnement de build de l’hébergeur, puis redéploie le site.
+5. Fais un envoi de test depuis le site publié et confirme la réception dans la boîte configurée.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Ne place jamais de mot de passe ni de clé API Formspree dans le dépôt. Tant que l’identifiant n’est pas défini, le bouton d’envoi reste désactivé et le site indique que la réception n’est pas connectée.

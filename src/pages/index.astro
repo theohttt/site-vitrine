@@ -1,16 +1,172 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaSection from '../components/CtaSection.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="Level Up | Studio de création de sites web pour petites entreprises"
+  description="Level Up crée des sites vitrines professionnels, modernise les sites existants et accompagne les petites entreprises dans leur présence en ligne."
+  active="accueil"
+>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Studio web pour petites entreprises</p>
+        <h1>Faites passer votre présence en ligne au <span>niveau supérieur.</span></h1>
+        <p>Des sites clairs, modernes et utiles pour présenter votre activité, inspirer confiance et faciliter le passage à l’action.</p>
+        <div class="hero-actions">
+          <a class="button" href="/services/">Découvrir nos services</a>
+          <a class="button button-secondary" href="/contact/">Demander un devis</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration abstraite d'un site web professionnel" role="img">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="browser">
+          <div class="browser-head"><span></span><span></span><span></span></div>
+          <div class="browser-body">
+            <div class="browser-nav"><b>MARQUE</b><i></i><i></i><i></i></div>
+            <div class="browser-main">
+              <div>
+                <span>Votre activité</span>
+                <strong>Une présence qui fait la différence.</strong>
+                <small>Découvrir</small>
+              </div>
+              <div class="browser-art"><b></b><b></b><b></b></div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-card"><b>01</b><span>Site pensé pour agir</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container presentation-grid">
+      <div class="section-heading">
+        <p class="eyebrow">Notre mission</p>
+        <h2>Une présence en ligne qui travaille vraiment pour vous.</h2>
+      </div>
+      <div class="presentation-copy">
+        <p>Level Up accompagne les artisans, commerçants, indépendants et petites entreprises dans la création d’un outil digital cohérent avec leurs objectifs.</p>
+        <p>Nous privilégions les bases essentielles : message clair, navigation simple, mise en valeur de votre activité et parcours utilisateur efficace.</p>
+        <a class="text-link" href="/a-propos/">Découvrir notre approche →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="services">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Expertises</p>
+        <h2>Les essentiels pour passer au niveau supérieur.</h2>
+      </div>
+      <div class="grid-4">
+        <ServiceCard number="01" title="Création de sites vitrines" description="Un site sur mesure pour présenter votre activité et faciliter les prises de contact." />
+        <ServiceCard number="02" title="Refonte de sites" description="Une structure moderne et une expérience plus claire pour vos visiteurs." />
+        <ServiceCard number="03" title="Maintenance" description="Des mises à jour et un suivi technique adaptés à votre site." />
+        <ServiceCard number="04" title="Optimisation SEO" description="Des bases techniques et éditoriales préparées pour les moteurs de recherche." />
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Réalisations</p>
+        <h2>Trois directions imaginées pour montrer nos possibilités.</h2>
+        <p>Ces projets sont des démonstrations fictives, réalisés uniquement pour illustrer notre approche.</p>
+      </div>
+      <div class="grid-3">
+        <ProjectCard title="Atelier Nord" category="Artisan" type="artisan" description="Identité contemporaine pour présenter des savoir-faire locaux." />
+        <ProjectCard title="Table & Saveurs" category="Restaurant" type="restaurant" description="Une mise en scène chaleureuse autour de la carte et des réservations." />
+        <ProjectCard title="Pulse Services" category="Entreprise de services" type="services" description="Une interface claire pour expliquer les prestations et les convaincre." />
+      </div>
+      <div class="section-action"><a class="button button-ghost" href="/realisations/">Voir les démonstrations</a></div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Notre méthode</p>
+        <h2>Un processus simple, transparent et partagé.</h2>
+      </div>
+      <ol class="process">
+        <li><span>01</span><h3>Échange initial</h3><p>Nous cadrons votre activité, vos objectifs et vos attentes.</p></li>
+        <li><span>02</span><h3>Définition</h3><p>Nous structurons les besoins, les contenus et le périmètre.</p></li>
+        <li><span>03</span><h3>Conception</h3><p>Nous imaginons une direction graphique cohérente et lisible.</p></li>
+        <li><span>04</span><h3>Développement</h3><p>Nous construisons le site responsive et vérifions les principaux parcours.</p></li>
+        <li><span>05</span><h3>Livraison</h3><p>Nous préparons la mise en ligne selon le périmètre convenu.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <CtaSection />
+</BaseLayout>
+
+<style>
+  .hero { min-height: 680px; display: flex; align-items: center; overflow: hidden; background: var(--navy); color: var(--white); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 62px; align-items: center; padding: 72px 0; }
+  .hero-copy h1 { max-width: 760px; margin: 0 0 24px; font-size: clamp(3.2rem, 6vw, 5.8rem); line-height: .98; letter-spacing: -.06em; }
+  .hero-copy h1 span { color: #86a6ff; }
+  .hero-copy > p:not(.eyebrow) { max-width: 620px; margin: 0 0 34px; color: #bdc6d6; font-size: 1.12rem; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-visual { position: relative; height: 510px; }
+  .browser { position: absolute; width: 90%; height: 390px; right: 0; top: 60px; z-index: 2; overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: #f8fafc; box-shadow: 0 40px 100px rgba(0,0,0,.32); transform: rotate(1.5deg); }
+  .browser-head { height: 38px; display: flex; align-items: center; gap: 6px; padding: 0 14px; background: #edf1f7; }
+  .browser-head span { width: 7px; height: 7px; border-radius: 50%; background: #adb6c5; }
+  .browser-body { height: calc(100% - 38px); color: var(--navy); }
+  .browser-nav { height: 54px; display: flex; align-items: center; gap: 18px; padding: 0 28px; border-bottom: 1px solid #e5e9ef; font-size: .55rem; }
+  .browser-nav b { margin-right: auto; }
+  .browser-nav i { width: 28px; height: 4px; border-radius: 8px; background: #c9d0dc; }
+  .browser-main { height: calc(100% - 54px); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 18px; padding: 28px; }
+  .browser-main > div:first-child { display: flex; flex-direction: column; align-items: flex-start; }
+  .browser-main span { color: var(--blue); font-size: .58rem; font-weight: 900; text-transform: uppercase; }
+  .browser-main strong { max-width: 210px; margin: 10px 0 16px; font-size: 1.55rem; line-height: 1.08; }
+  .browser-main small { padding: 8px 10px; border-radius: 5px; background: var(--navy); color: white; }
+  .browser-art { position: relative; height: 220px; border-radius: 12px; background: #dfe5f1; }
+  .browser-art b { position: absolute; border-radius: 50%; background: #477bff; }
+  .browser-art b:nth-child(1) { width: 120px; height: 120px; right: 18px; top: 24px; }
+  .browser-art b:nth-child(2) { width: 75px; height: 75px; left: 18px; bottom: 18px; background: #17243a; }
+  .browser-art b:nth-child(3) { width: 48px; height: 48px; right: 58px; bottom: 24px; background: #9db2ef; }
+  .metric-card { position: absolute; left: 0; bottom: 12px; z-index: 3; width: 190px; display: flex; gap: 12px; align-items: center; padding: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: var(--navy-soft); box-shadow: 0 20px 50px rgba(0,0,0,.28); }
+  .metric-card b { color: #86a6ff; font-size: 1.35rem; }
+  .metric-card span { color: #dbe1ec; font-size: .76rem; }
+  .orbit { position: absolute; border: 1px solid rgba(71,123,255,.18); border-radius: 50%; }
+  .orbit-one { width: 440px; height: 440px; right: -70px; top: 10px; }
+  .orbit-two { width: 300px; height: 300px; right: 20px; top: 80px; }
+  .presentation-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: end; }
+  .presentation-grid .section-heading { margin: 0; }
+  .presentation-copy { padding-bottom: 8px; }
+  .presentation-copy p { color: var(--muted); font-size: 1.04rem; }
+  .text-link { display: inline-block; margin-top: 12px; color: var(--navy); font-weight: 850; text-decoration: none; }
+  .section-action { margin-top: 36px; text-align: center; }
+  .process { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; list-style: none; }
+  .process li { min-width: 0; padding: 20px 22px 10px 0; border-top: 1px solid #ccd5e2; }
+  .process li + li { border-left: 1px solid #ccd5e2; padding-left: 22px; }
+  .process span { color: var(--blue); font-size: .75rem; font-weight: 900; }
+  .process h3 { margin: 32px 0 8px; font-size: 1.05rem; }
+  .process p { margin: 0; color: var(--muted); font-size: .88rem; }
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-visual { max-width: 620px; width: 100%; margin-inline: auto; }
+    .presentation-grid { grid-template-columns: 1fr; gap: 28px; }
+    .process { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .hero { min-height: auto; }
+    .hero-grid { padding: 58px 0 40px; gap: 36px; }
+    .hero-copy h1 { font-size: 3.15rem; }
+    .hero-actions { flex-direction: column; }
+    .hero-visual { height: 390px; }
+    .browser { width: 94%; height: 310px; top: 30px; }
+    .browser-main { grid-template-columns: 1fr; }
+    .browser-art { display: none; }
+    .metric-card { width: 180px; }
+    .orbit-one { width: 330px; height: 330px; }
+    .process { grid-template-columns: 1fr; }
+  }
+</style>
