@@ -3,11 +3,15 @@ interface Props {
   title?: string;
   text?: string;
   href?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
 }
 const {
   title = 'Votre prochain projet commence par un échange.',
   text = 'Présentez-nous vos besoins et obtenez une estimation adaptée à votre activité.',
   href = '/contact/',
+  secondaryHref,
+  secondaryLabel = 'Nous contacter',
 } = Astro.props;
 ---
 
@@ -18,7 +22,10 @@ const {
       <h2>{title}</h2>
       <p>{text}</p>
     </div>
-    <a class="button button-light" href={href}>Demander un devis</a>
+    <div class="cta-actions">
+      <a class="button button-light" href={href}>Demander un devis</a>
+      {secondaryHref && <a class="button cta-secondary" href={secondaryHref}>{secondaryLabel}</a>}
+    </div>
   </div>
 </section>
 
@@ -39,7 +46,11 @@ const {
   }
   .cta-inner p:not(.eyebrow) { margin: 0; color: #b8c1d0; }
   .cta-inner .button { white-space: nowrap; }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cta-secondary { border-color: rgba(255,255,255,.3); background: transparent; color: var(--white); }
+  .cta-secondary:hover { border-color: rgba(255,255,255,.6); background: var(--navy-soft); }
   @media (max-width: 680px) {
     .cta-inner { grid-template-columns: 1fr; }
+    .cta-actions { flex-direction: column; }
   }
 </style>

@@ -3,123 +3,196 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaSection from '../components/CtaSection.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import { pricing } from '../config/pricing';
+import { serviceDetails } from '../config/serviceDetails';
+
+const homepageServices = [
+  { number: '01', detail: serviceDetails['creation-site-vitrine'], href: '/services/creation-site-vitrine/' },
+  { number: '02', detail: serviceDetails['refonte-site'], href: '/services/refonte-site/' },
+  { number: '03', detail: serviceDetails.maintenance, href: '/services/maintenance/' },
+  { number: '04', detail: serviceDetails['optimisation-seo'], href: '/services/optimisation-seo/' },
+].map(({ number, detail, href }) => {
+  const offer = pricing.find((service) => service.slug === detail.pricingSlug);
+
+  if (!offer) {
+    throw new Error(`Aucune offre tarifaire ne correspond à « ${detail.pricingSlug} ».`);
+  }
+
+  return {
+    number,
+    title: detail.eyebrow,
+    description: offer.summary,
+    href,
+  };
+});
 ---
 
 <BaseLayout
-  title="Level Up | Studio de création de sites web pour petites entreprises"
-  description="Level Up crée des sites vitrines professionnels, modernise les sites existants et accompagne les petites entreprises dans leur présence en ligne."
+  title="Création de sites web pour petites entreprises | Level Up"
+  description="Sites vitrines, refonte, maintenance et SEO pour artisans, commerçants, indépendants et petites entreprises. Découvrez les services de Level Up."
   active="accueil"
 >
-  <section class="hero">
+  <section class="hero" aria-labelledby="home-title">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Studio web pour petites entreprises</p>
-        <h1>Faites passer votre présence en ligne au <span>niveau supérieur.</span></h1>
-        <p>Des sites clairs, modernes et utiles pour présenter votre activité, inspirer confiance et faciliter le passage à l’action.</p>
+        <p class="eyebrow">Studio de création web</p>
+        <h1 id="home-title">Des sites web clairs pour petites entreprises.</h1>
+        <p>Sites vitrines, refonte, maintenance et SEO pour artisans, indépendants et petites entreprises. Présentez clairement votre activité et facilitez la prise de contact.</p>
         <div class="hero-actions">
-          <a class="button" href="/services/">Découvrir nos services</a>
-          <a class="button button-secondary" href="/contact/">Demander un devis</a>
+          <a class="button" href="/contact/">Demander un devis</a>
+          <a class="button button-secondary" href="/services/">Découvrir mes services</a>
         </div>
       </div>
-      <div class="hero-visual" aria-label="Illustration abstraite d'un site web professionnel" role="img">
+      <div class="hero-visual" aria-label="Illustration d’une interface de site vitrine" role="img">
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
         <div class="browser">
           <div class="browser-head"><span></span><span></span><span></span></div>
           <div class="browser-body">
-            <div class="browser-nav"><b>MARQUE</b><i></i><i></i><i></i></div>
+            <div class="browser-nav"><b>LEVEL UP</b><i></i><i></i><i></i></div>
             <div class="browser-main">
               <div>
-                <span>Votre activité</span>
-                <strong>Une présence qui fait la différence.</strong>
-                <small>Découvrir</small>
+                <span>Pour votre activité</span>
+                <strong>Une présentation claire et structurée.</strong>
+                <small>Nous contacter</small>
               </div>
               <div class="browser-art"><b></b><b></b><b></b></div>
             </div>
           </div>
         </div>
-        <div class="metric-card"><b>01</b><span>Site pensé pour agir</span></div>
+        <div class="metric-card"><b>01</b><span>Une structure lisible</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container presentation-grid">
-      <div class="section-heading">
-        <p class="eyebrow">Notre mission</p>
-        <h2>Une présence en ligne qui travaille vraiment pour vous.</h2>
-      </div>
-      <div class="presentation-copy">
-        <p>Level Up accompagne les artisans, commerçants, indépendants et petites entreprises dans la création d’un outil digital cohérent avec leurs objectifs.</p>
-        <p>Nous privilégions les bases essentielles : message clair, navigation simple, mise en valeur de votre activité et parcours utilisateur efficace.</p>
-        <a class="text-link" href="/a-propos/">Découvrir notre approche →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-soft" id="services">
+  <section class="section section-soft" id="services" aria-labelledby="services-title">
     <div class="container">
       <div class="section-heading">
-        <p class="eyebrow">Expertises</p>
-        <h2>Les essentiels pour passer au niveau supérieur.</h2>
+        <p class="eyebrow">Services</p>
+        <h2 id="services-title">Quatre prestations, selon les besoins de votre activité.</h2>
+        <p>Choisissez le sujet qui vous concerne ; le périmètre est précisé avant toute prestation.</p>
       </div>
       <div class="grid-4">
-        <ServiceCard number="01" title="Création de sites vitrines" description="Un site sur mesure pour présenter votre activité et faciliter les prises de contact." href="/services/creation-site-vitrine/" />
-        <ServiceCard number="02" title="Refonte de sites" description="Une structure moderne et une expérience plus claire pour vos visiteurs." href="/services/refonte-site/" />
-        <ServiceCard number="03" title="Maintenance" description="Des mises à jour et un suivi technique adaptés à votre site." href="/services/maintenance/" />
-        <ServiceCard number="04" title="Optimisation SEO" description="Des bases techniques et éditoriales préparées pour les moteurs de recherche." href="/services/optimisation-seo/" />
+        {homepageServices.map((service) => (
+          <ServiceCard
+            number={service.number}
+            title={service.title}
+            description={service.description}
+            href={service.href}
+          />
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" aria-labelledby="portfolio-title">
     <div class="container">
       <div class="section-heading">
-        <p class="eyebrow">Réalisations</p>
-        <h2>Trois directions imaginées pour montrer nos possibilités.</h2>
-        <p>Ces projets sont des démonstrations fictives, réalisés uniquement pour illustrer notre approche.</p>
+        <p class="eyebrow">Démonstrations</p>
+        <h2 id="portfolio-title">Des exemples de conception, pas des références clients.</h2>
+        <p>Les trois maquettes présentées sont fictives et servent uniquement à illustrer des directions possibles.</p>
       </div>
       <div class="grid-3">
-        <ProjectCard title="Atelier Nord" category="Artisan" type="artisan" description="Identité contemporaine pour présenter des savoir-faire locaux." />
-        <ProjectCard title="Table & Saveurs" category="Restaurant" type="restaurant" description="Une mise en scène chaleureuse autour de la carte et des réservations." />
-        <ProjectCard title="Pulse Services" category="Entreprise de services" type="services" description="Une interface claire pour expliquer les prestations et les convaincre." />
+        <ProjectCard title="Atelier Nord" category="Démonstration — Artisan" type="artisan" description="Maquette de site vitrine pour présenter des services et des informations de contact." />
+        <ProjectCard title="Table & Saveurs" category="Démonstration — Restaurant" type="restaurant" description="Maquette mettant en scène une carte et les informations pratiques d’un restaurant." />
+        <ProjectCard title="Pulse Services" category="Démonstration — Services" type="services" description="Maquette pour organiser une offre de services et faciliter sa compréhension." />
       </div>
       <div class="section-action"><a class="button button-ghost" href="/realisations/">Voir les démonstrations</a></div>
     </div>
   </section>
 
-  <section class="section section-soft">
+  <section class="section section-soft" aria-labelledby="method-title">
     <div class="container">
       <div class="section-heading">
         <p class="eyebrow">Notre méthode</p>
-        <h2>Un processus simple, transparent et partagé.</h2>
+        <h2 id="method-title">Un projet cadré à chaque étape.</h2>
       </div>
       <ol class="process">
-        <li><span>01</span><h3>Échange initial</h3><p>Nous cadrons votre activité, vos objectifs et vos attentes.</p></li>
-        <li><span>02</span><h3>Définition</h3><p>Nous structurons les besoins, les contenus et le périmètre.</p></li>
-        <li><span>03</span><h3>Conception</h3><p>Nous imaginons une direction graphique cohérente et lisible.</p></li>
-        <li><span>04</span><h3>Développement</h3><p>Nous construisons le site responsive et vérifions les principaux parcours.</p></li>
-        <li><span>05</span><h3>Livraison</h3><p>Nous préparons la mise en ligne selon le périmètre convenu.</p></li>
+        <li><span>01</span><h3>Échange</h3><p>Nous comprenons votre activité, vos objectifs et les besoins prioritaires.</p></li>
+        <li><span>02</span><h3>Cadrage</h3><p>Pages, contenus, fonctionnalités et limites sont précisés avant le démarrage.</p></li>
+        <li><span>03</span><h3>Conception et développement</h3><p>Le site est réalisé selon le périmètre défini et adapté aux écrans prévus.</p></li>
+        <li><span>04</span><h3>Vérification et remise</h3><p>Les pages et liens convenus sont contrôlés ; la préparation à la mise en ligne suit le devis.</p></li>
       </ol>
     </div>
   </section>
 
-  <CtaSection />
+  <section class="section" aria-labelledby="studio-title">
+    <div class="container presentation-grid">
+      <div class="section-heading">
+        <p class="eyebrow">Le studio</p>
+        <h2 id="studio-title">Du web professionnel, sans complexité inutile.</h2>
+      </div>
+      <div class="presentation-copy">
+        <p>Level Up accompagne artisans, commerçants, indépendants et petites entreprises dans la création d’une présence en ligne adaptée à leurs besoins.</p>
+        <p>La méthode privilégie une structure lisible, des choix expliqués et un périmètre transparent, en s’appuyant sur la qualité, la proximité et la simplicité.</p>
+        <ul class="studio-values" aria-label="Valeurs de Level Up">
+          <li>Qualité</li>
+          <li>Transparence</li>
+          <li>Proximité</li>
+          <li>Simplicité</li>
+        </ul>
+        <a class="text-link" href="/a-propos/">Découvrir le studio →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft faq-section" aria-labelledby="faq-title">
+    <div class="container faq-layout">
+      <div class="section-heading faq-heading">
+        <p class="eyebrow">Questions fréquentes</p>
+        <h2 id="faq-title">Avant de présenter votre projet.</h2>
+        <p>Quelques réponses pour choisir la prochaine étape et trouver le détail utile.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Comment se déroule un projet ?<span aria-hidden="true">+</span></summary>
+          <p>Nous commençons par comprendre votre besoin, puis nous cadrons les pages, les contenus et le périmètre. La conception, le développement et les vérifications suivent les éléments confirmés dans le devis.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Comment demander un devis ?<span aria-hidden="true">+</span></summary>
+          <p>Utilisez le <a href="/contact/">formulaire de contact</a> pour présenter votre activité et votre besoin. Le montant est confirmé après définition du périmètre de la prestation.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Quelles prestations sont proposées ?<span aria-hidden="true">+</span></summary>
+          <p>Level Up propose la création de sites vitrines, la refonte, la maintenance et l’optimisation SEO. <a href="/services/">Consultez les offres et leurs limites.</a></p>
+        </details>
+        <details class="faq-item">
+          <summary>Les sites sont-ils adaptés aux mobiles ?<span aria-hidden="true">+</span></summary>
+          <p>La création de site vitrine et la refonte prévoient une structure responsive. Pour un site existant, les adaptations nécessaires sont évaluées selon son état et le périmètre retenu.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Peut-on faire évoluer un site existant ?<span aria-hidden="true">+</span></summary>
+          <p>Oui, une refonte peut être étudiée après examen du site et de ses contraintes. <a href="/services/refonte-site/">Voir le détail de la prestation refonte.</a></p>
+        </details>
+        <details class="faq-item">
+          <summary>Comment fonctionnent la maintenance et le SEO ?<span aria-hidden="true">+</span></summary>
+          <p>La maintenance est un abonnement mensuel aux modifications limitées ; le SEO est une prestation ponctuelle, sans garantie de classement. <a href="/services/maintenance/">Maintenance</a> · <a href="/services/optimisation-seo/">Optimisation SEO</a>.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    title="Parlons de votre projet."
+    text="Décrivez votre activité et votre besoin pour définir une proposition adaptée au périmètre souhaité."
+    href="/contact/#project-form"
+    secondaryHref="/contact/"
+    secondaryLabel="Voir la page Contact"
+  />
 </BaseLayout>
 
 <style>
-  .hero { min-height: 680px; display: flex; align-items: center; overflow: hidden; background: var(--navy); color: var(--white); }
-  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 62px; align-items: center; padding: 72px 0; }
-  .hero-copy h1 { max-width: 760px; margin: 0 0 24px; font-size: clamp(3.2rem, 6vw, 5.8rem); line-height: .98; letter-spacing: -.06em; }
-  .hero-copy h1 span { color: #86a6ff; }
-  .hero-copy > p:not(.eyebrow) { max-width: 620px; margin: 0 0 34px; color: #bdc6d6; font-size: 1.12rem; }
-  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero { min-height: 650px; display: flex; align-items: center; overflow: hidden; background: var(--navy); color: var(--white); }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(40px, 5vw, 62px); align-items: center; padding: 72px 0; }
+  .hero-copy h1 { max-width: 760px; margin: 0 0 24px; font-size: clamp(2.9rem, 5.3vw, 5.3rem); line-height: 1.02; letter-spacing: -.055em; }
+  .hero-copy > p:not(.eyebrow) { max-width: 620px; margin: 0; color: #bdc6d6; font-size: 1.08rem; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
   .hero-visual { position: relative; height: 510px; }
-  .browser { position: absolute; width: 90%; height: 390px; right: 0; top: 60px; z-index: 2; overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: #f8fafc; box-shadow: 0 40px 100px rgba(0,0,0,.32); transform: rotate(1.5deg); }
+  .browser { position: absolute; width: 90%; height: 390px; right: 0; top: 60px; z-index: 2; overflow: hidden; border: 1px solid rgba(255,255,255,.16); border-radius: 18px; background: #f8fafc; box-shadow: 0 28px 72px rgba(0,0,0,.24); transform: rotate(1.5deg); }
   .browser-head { height: 38px; display: flex; align-items: center; gap: 6px; padding: 0 14px; background: #edf1f7; }
   .browser-head span { width: 7px; height: 7px; border-radius: 50%; background: #adb6c5; }
   .browser-body { height: calc(100% - 38px); color: var(--navy); }
-  .browser-nav { height: 54px; display: flex; align-items: center; gap: 18px; padding: 0 28px; border-bottom: 1px solid #e5e9ef; font-size: .55rem; }
+  .browser-nav { height: 54px; display: flex; align-items: center; gap: 18px; padding: 0 28px; border-bottom: 1px solid #e5e9ef; font-size: .55rem; letter-spacing: .06em; }
   .browser-nav b { margin-right: auto; }
   .browser-nav i { width: 28px; height: 4px; border-radius: 8px; background: #c9d0dc; }
   .browser-main { height: calc(100% - 54px); display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 18px; padding: 28px; }
@@ -132,7 +205,7 @@ import ProjectCard from '../components/ProjectCard.astro';
   .browser-art b:nth-child(1) { width: 120px; height: 120px; right: 18px; top: 24px; }
   .browser-art b:nth-child(2) { width: 75px; height: 75px; left: 18px; bottom: 18px; background: #17243a; }
   .browser-art b:nth-child(3) { width: 48px; height: 48px; right: 58px; bottom: 24px; background: #9db2ef; }
-  .metric-card { position: absolute; left: 0; bottom: 12px; z-index: 3; width: 190px; display: flex; gap: 12px; align-items: center; padding: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: var(--navy-soft); box-shadow: 0 20px 50px rgba(0,0,0,.28); }
+  .metric-card { position: absolute; left: 0; bottom: 12px; z-index: 3; width: 190px; display: flex; gap: 12px; align-items: center; padding: 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: var(--navy-soft); box-shadow: 0 16px 40px rgba(0,0,0,.22); }
   .metric-card b { color: #86a6ff; font-size: 1.35rem; }
   .metric-card span { color: #dbe1ec; font-size: .76rem; }
   .orbit { position: absolute; border: 1px solid rgba(71,123,255,.18); border-radius: 50%; }
@@ -142,24 +215,40 @@ import ProjectCard from '../components/ProjectCard.astro';
   .presentation-grid .section-heading { margin: 0; }
   .presentation-copy { padding-bottom: 8px; }
   .presentation-copy p { color: var(--muted); font-size: 1.04rem; }
+  .studio-values { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 8px; padding: 0; list-style: none; }
+  .studio-values li { padding: 7px 11px; border: 1px solid var(--line); border-radius: 999px; color: #566175; font-size: .78rem; font-weight: 750; }
   .text-link { display: inline-block; margin-top: 12px; color: var(--navy); font-weight: 850; text-decoration: none; }
+  .text-link:hover { color: var(--blue); }
   .section-action { margin-top: 36px; text-align: center; }
-  .process { display: grid; grid-template-columns: repeat(5, 1fr); margin: 0; padding: 0; list-style: none; }
+  .process { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
   .process li { min-width: 0; padding: 20px 22px 10px 0; border-top: 1px solid #ccd5e2; }
   .process li + li { border-left: 1px solid #ccd5e2; padding-left: 22px; }
   .process span { color: var(--blue); font-size: .75rem; font-weight: 900; }
   .process h3 { margin: 32px 0 8px; font-size: 1.05rem; }
   .process p { margin: 0; color: var(--muted); font-size: .88rem; }
+  .faq-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 80px; align-items: start; }
+  .faq-heading { margin: 0; }
+  .faq-list { border-top: 1px solid #ccd5e2; }
+  .faq-item { border-bottom: 1px solid #ccd5e2; }
+  .faq-item summary { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 0; color: var(--navy); font-weight: 800; cursor: pointer; list-style: none; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::marker { content: ""; }
+  .faq-item summary span { flex: 0 0 auto; color: var(--blue); font-size: 1.35rem; line-height: 1; transition: transform 180ms ease; }
+  .faq-item[open] summary span { transform: rotate(45deg); }
+  .faq-item > p { margin: -2px 32px 20px 0; color: var(--muted); font-size: .94rem; }
+  .faq-item a { color: var(--navy); font-weight: 750; text-underline-offset: 3px; }
+  .faq-item a:hover { color: var(--blue); }
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr; }
     .hero-visual { max-width: 620px; width: 100%; margin-inline: auto; }
     .presentation-grid { grid-template-columns: 1fr; gap: 28px; }
+    .faq-layout { grid-template-columns: 1fr; gap: 28px; }
     .process { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 680px) {
     .hero { min-height: auto; }
     .hero-grid { padding: 58px 0 40px; gap: 36px; }
-    .hero-copy h1 { font-size: 3.15rem; }
+    .hero-copy h1 { font-size: clamp(2.5rem, 10.2vw, 3.25rem); }
     .hero-actions { flex-direction: column; }
     .hero-visual { height: 390px; }
     .browser { width: 94%; height: 310px; top: 30px; }
@@ -168,5 +257,8 @@ import ProjectCard from '../components/ProjectCard.astro';
     .metric-card { width: 180px; }
     .orbit-one { width: 330px; height: 330px; }
     .process { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .faq-item summary span { transition: none; }
   }
 </style>
