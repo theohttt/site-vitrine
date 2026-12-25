@@ -5,7 +5,7 @@ export const serviceDetails = {
     metaDescription: 'Créez un site vitrine clair et responsive pour présenter votre activité et faciliter les demandes de contact.',
     eyebrow: 'Création de site vitrine',
     headline: 'Un site vitrine clair, à l’image de votre activité.',
-    intro: 'Présentez vos services, vos points forts et les informations utiles dans un site pensé pour guider vos visiteurs vers la prise de contact.',
+    intro: 'Un site vitrine personnalisé pour présenter vos services, vos informations pratiques et les moyens de vous contacter. Le périmètre est défini avec vous avant le démarrage.',
     benefitsHeading: 'Une présence professionnelle, utile au quotidien.',
     benefitsIntro: 'Un site bien structuré aide vos visiteurs à comprendre rapidement votre activité et la prochaine étape à suivre.',
     benefits: [
@@ -30,6 +30,30 @@ export const serviceDetails = {
       { title: 'Conception', description: 'Nous définissons une présentation cohérente, puis construisons le site responsive.' },
       { title: 'Vérification', description: 'Nous parcourons les pages et les liens prévus avant la livraison selon le périmètre convenu.' },
     ],
+    inclusionsHeading: 'Un socle complet pour présenter votre activité.',
+    inclusionsIntro: 'La formule de base rassemble les éléments ci-dessous. Le devis précise le périmètre retenu pour votre projet.',
+    faqHeading: 'Les questions fréquentes avant de se lancer.',
+    faqIntro: 'Quelques repères pour mieux définir le contenu et le périmètre de votre site vitrine.',
+    faq: [
+      {
+        question: 'À qui s’adresse un site vitrine ?',
+        answer: 'Il convient aux entreprises et indépendants qui souhaitent présenter leur activité, leurs services et leurs informations pratiques en ligne, sans boutique ou fonctionnalité avancée.',
+      },
+      {
+        question: 'Combien de pages sont prévues dans l’offre de base ?',
+        answer: 'La formule de base comprend jusqu’à cinq pages principales. Le nombre et le rôle des pages sont définis lors du cadrage ; les pages supplémentaires font l’objet d’un devis adapté.',
+      },
+      {
+        question: 'Puis-je ajouter une réservation ou une boutique en ligne ?',
+        answer: 'Ces fonctionnalités ne sont pas incluses dans l’offre de base. Leur faisabilité et leur coût peuvent être étudiés séparément avant tout engagement.',
+      },
+      {
+        question: 'Le tarif affiché est-il le prix définitif ?',
+        answer: 'Le tarif de lancement est indicatif. Le montant final est confirmé dans un devis après définition des pages, contenus et fonctionnalités nécessaires.',
+      },
+    ],
+    ctaTitle: 'Parlons de votre projet de site vitrine.',
+    ctaText: 'Présentez votre activité, vos objectifs et les pages à prévoir pour demander une estimation adaptée à votre besoin.',
   },
   'refonte-site': {
     pricingSlug: 'refonte',
