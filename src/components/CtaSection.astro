@@ -2,10 +2,12 @@
 interface Props {
   title?: string;
   text?: string;
+  href?: string;
 }
 const {
   title = 'Votre prochain projet commence par un échange.',
   text = 'Présentez-nous vos besoins et obtenez une estimation adaptée à votre activité.',
+  href = '/contact/',
 } = Astro.props;
 ---
 
@@ -16,7 +18,7 @@ const {
       <h2>{title}</h2>
       <p>{text}</p>
     </div>
-    <a class="button button-light" href="/contact/">Demander un devis</a>
+    <a class="button button-light" href={href}>Demander un devis</a>
   </div>
 </section>
 

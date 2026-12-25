@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaSection from './CtaSection.astro';
+import { pricing } from '../config/pricing';
+import type { serviceDetails } from '../config/serviceDetails';
+
+type ServiceDetail = (typeof serviceDetails)[keyof typeof serviceDetails];
+
+interface Props {
+  detail: ServiceDetail;
+}
+
+const { detail } = Astro.props;
+const service = pricing.find((offer) => offer.slug === detail.pricingSlug);
+
+if (!service) {
+  throw new Error(`Aucune offre tarifaire ne correspond à « ${detail.pricingSlug} ».`);
+}
+
+const contactHref = `/contact/?service=${service.slug}`;
+---
+
+<BaseLayout title={detail.seoTitle} description={detail.metaDescription} active="services">
+  <section class="service-hero">
+    <div class="container service-hero-grid">
+      <div class="service-copy">
+        <nav class="breadcrumbs" aria-label="Fil d’Ariane">
+          <a href="/services/">Services</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{service.title}</span>
+        </nav>
+        <p class="eyebrow">{detail.eyebrow}</p>
+        <h1>{detail.headline}</h1>
+        <p class="service-intro">{detail.intro}</p>
+        <div class="service-actions">
+          <a class="button" href={contactHref}>Demander un devis</a>
+          <a class="button button-secondary" href="/services/">Voir toutes les prestations</a>
+        </div>
+      </div>
+
+      <aside class="offer-summary" aria-label={`Tarif indicatif : ${service.title}`}>
+        <span class="offer-number">{String(pricing.indexOf(service) + 1).padStart(2, '0')}</span>
+        <p class="offer-type">{service.offerType}</p>
+        <p class="offer-unit">{service.unit}</p>
+        <p class="offer-price">{service.price}</p>
+        <p class="offer-note">Tarif de lancement indicatif, confirmé dans un devis avant chaque prestation.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section benefits-section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Ce que cela vous apporte</p>
+        <h2>{detail.benefitsHeading}</h2>
+        <p>{detail.benefitsIntro}</p>
+      </div>
+      <div class="benefits-grid">
+        {detail.benefits.map((benefit, index) => (
+          <article class="benefit-card">
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{benefit.title}</h3>
+            <p>{benefit.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft process-section">
+    <div class="container">
+      <div class="section-heading">
+        <p class="eyebrow">Notre accompagnement</p>
+        <h2>{detail.processHeading}</h2>
+        <p>{detail.processIntro}</p>
+      </div>
+      <ol class="service-process">
+        {detail.process.map((step, index) => (
+          <li>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section scope-section">
+    <div class="container scope-grid">
+      <div class="scope-intro">
+        <p class="eyebrow">Périmètre de l’offre</p>
+        <h2>Un cadre clair avant de commencer.</h2>
+        <p>{service.summary}</p>
+        <a class="text-link" href={contactHref}>Parler de ce besoin →</a>
+      </div>
+      <div class="scope-card">
+        <div class="scope-group">
+          <h3>Inclus dans la formule</h3>
+          <ul class="included-list">
+            {service.included.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <div class="scope-group">
+          <h3>Limites à connaître</h3>
+          <ul class="limits-list">
+            {service.limits.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+        <p class="scope-note">Les contenus et informations nécessaires sont fournis par le client. L’hébergement, le nom de domaine et les services tiers ne sont pas inclus, sauf mention contraire dans le devis.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    title="Parlons de votre besoin et de son périmètre."
+    text="Décrivez votre activité et votre objectif ; nous pourrons vérifier si cette formule correspond à votre projet."
+    href={contactHref}
+  />
+</BaseLayout>
+
+<style>
+  .service-hero { padding: 72px 0 78px; background: var(--navy); color: var(--white); }
+  .service-hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(270px, .8fr); gap: 72px; align-items: center; }
+  .breadcrumbs { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 34px; color: #b8c1d0; font-size: .82rem; }
+  .breadcrumbs a { color: #dce4f2; text-decoration-color: rgba(220, 228, 242, .5); text-underline-offset: 3px; }
+  .breadcrumbs a:hover { color: var(--white); }
+  .service-copy h1 { max-width: 760px; margin: 0 0 22px; font-size: clamp(2.8rem, 5.2vw, 5rem); line-height: 1; letter-spacing: -.055em; }
+  .service-intro { max-width: 660px; margin: 0; color: #bdc6d6; font-size: 1.08rem; }
+  .service-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .offer-summary { padding: 30px; border: 1px solid rgba(255,255,255,.14); border-radius: var(--radius-md); background: var(--navy-soft); }
+  .offer-number { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: rgba(134,166,255,.14); color: #a9bdff; font-size: .75rem; font-weight: 900; }
+  .offer-type { margin: 22px 0 20px; color: #dce4f2; font-size: .83rem; font-weight: 750; }
+  .offer-unit { margin: 0; color: #bdc6d6; font-size: .8rem; font-weight: 750; }
+  .offer-price { margin: 0; color: var(--white); font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 900; letter-spacing: -.05em; }
+  .offer-note { margin: 16px 0 0; padding-top: 15px; border-top: 1px solid rgba(255,255,255,.14); color: #bdc6d6; font-size: .82rem; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .benefit-card { min-width: 0; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease; }
+  .benefit-card:hover { transform: translateY(-3px); border-color: #cbd4e3; box-shadow: var(--shadow); }
+  .benefit-card > span { color: var(--blue); font-size: .76rem; font-weight: 900; }
+  .benefit-card h3 { margin: 27px 0 10px; font-size: 1.18rem; line-height: 1.25; }
+  .benefit-card p { margin: 0; color: var(--muted); font-size: .94rem; }
+  .service-process { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; padding: 0; list-style: none; }
+  .service-process li { min-width: 0; padding: 20px 22px 10px 0; border-top: 1px solid #ccd5e2; }
+  .service-process li + li { padding-left: 22px; border-left: 1px solid #ccd5e2; }
+  .service-process li > span { color: var(--blue); font-size: .75rem; font-weight: 900; }
+  .service-process h3 { margin: 28px 0 8px; font-size: 1.05rem; }
+  .service-process p { margin: 0; color: var(--muted); font-size: .9rem; }
+  .scope-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 72px; align-items: start; }
+  .scope-intro h2 { margin: 0 0 16px; font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.05; letter-spacing: -.045em; }
+  .scope-intro > p:not(.eyebrow) { color: var(--muted); }
+  .text-link { display: inline-block; margin-top: 10px; color: var(--navy); font-weight: 850; text-decoration: none; }
+  .text-link:hover { color: var(--blue); }
+  .scope-card { padding: 32px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); }
+  .scope-group + .scope-group { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .scope-group h3 { margin: 0 0 12px; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
+  .scope-group ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+  .scope-group li { position: relative; padding-left: 20px; color: #566175; font-size: .92rem; }
+  .included-list li::before { content: "✓"; position: absolute; left: 0; color: var(--blue); font-weight: 900; }
+  .limits-list li::before { content: "—"; position: absolute; left: 0; color: var(--muted); }
+  .scope-note { margin: 25px 0 0; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+
+  @media (max-width: 900px) {
+    .service-hero-grid, .scope-grid { grid-template-columns: 1fr; gap: 38px; }
+    .offer-summary { max-width: 520px; }
+    .benefits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .service-process { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 22px; }
+    .service-process li:nth-child(3) { border-left: 0; padding-left: 0; }
+  }
+  @media (max-width: 680px) {
+    .service-hero { padding: 48px 0 54px; }
+    .service-hero-grid { gap: 30px; }
+    .breadcrumbs { margin-bottom: 25px; }
+    .service-copy h1 { font-size: clamp(2.35rem, 10vw, 3.2rem); }
+    .service-actions { flex-direction: column; }
+    .offer-summary { padding: 24px; }
+    .benefits-grid, .service-process { grid-template-columns: 1fr; }
+    .benefit-card { padding: 24px; }
+    .service-process { gap: 0; }
+    .service-process li, .service-process li + li, .service-process li:nth-child(3) { padding: 18px 0 20px; border-left: 0; }
+    .service-process h3 { margin-top: 12px; }
+    .scope-grid { gap: 28px; }
+    .scope-card { padding: 24px 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .benefit-card { transition: none; }
+    .benefit-card:hover { transform: none; }
+  }
+</style>
