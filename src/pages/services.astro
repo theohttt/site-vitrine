@@ -21,6 +21,13 @@ const details = [
     objectives: ['Clarifier les pages principales', 'Améliorer la structure technique', 'Prioriser les contenus utiles'],
   },
 ] as const;
+
+const serviceDetailRoutes = {
+  vitrine: '/services/creation-site-vitrine/',
+  refonte: '/services/refonte-site/',
+  maintenance: '/services/maintenance/',
+  seo: '/services/optimisation-seo/',
+} as const;
 ---
 
 <BaseLayout
@@ -62,7 +69,7 @@ const details = [
           <ul class="limits">
             {service.limits.map((limit) => <li>{limit}</li>)}
           </ul>
-          <a class="button button-dark" href={`/contact/?service=${service.slug}`}>Demander un devis</a>
+          <a class="button button-dark" href={serviceDetailRoutes[service.slug]}>En savoir plus</a>
         </article>
       ))}
     </div>
