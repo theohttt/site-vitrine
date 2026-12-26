@@ -16,6 +16,28 @@ const {
 } = Astro.props;
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://site-vitrine-mocha.vercel.app/#organization",
+      "name": "Level Up",
+      "url": "https://site-vitrine-mocha.vercel.app/",
+      "email": "contact.levelup.web@gmail.com"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://site-vitrine-mocha.vercel.app/#website",
+      "name": "Level Up",
+      "url": "https://site-vitrine-mocha.vercel.app/",
+      "publisher": {
+        "@id": "https://site-vitrine-mocha.vercel.app/#organization"
+      },
+      "inLanguage": "fr-FR"
+    }
+  ]
+};
 ---
 
 <!doctype html>
@@ -25,6 +47,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString(
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101827" />
     <meta name="description" content={description} />
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     <meta name="generator" content={Astro.generator} />
     <meta name="google-site-verification" content="oPzU9ApD2dQbJFyTWOKIDIa2-y5EkYXoO_gaAecPF4A" />
     <title>{title}</title>
